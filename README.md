@@ -102,13 +102,13 @@ Profe was built with Claude Code, with Kane running against the real thing at ev
 - a step whose precondition Kane re-verified after the click;
 - two students graded at once, where a test started on one student's app and, according to Kane's `final_state.url`, finished on the other's.
 
-Each of these would have cost some student a point. Profe now refuses to grade until the reference solution and every mutant behave exactly as expected, and it runs one submission at a time. The full story, with commits, is in [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
+Each of these would have cost some student a point. The rubric now counts as calibrated only when the reference solution and every mutant behave exactly as expected. `profe demo` stops if it isn't; `profe grade` still runs, but the dashboard warns you. Profe also grades one submission at a time. The full story, with commits, is in [docs/BUILD-LOG.md](docs/BUILD-LOG.md).
 
 ![profe calibrate --fresh: the reference passes 9/9, each mutant fails only the criterion it breaks, "Calibrated"](docs/images/terminal-calibrate.png)
 
 ## Fairness rules
 
-1. **Only a real pass or a real fail counts.** A test that could not run (the app was down, the browser crashed) is marked *unverified*. It never costs points, and it sends the grade to the teacher.
+1. **Only a real pass or a real fail is a verdict.** A test that could not run (the app was down, the browser crashed) is marked *unverified*, never failed. It earns no points in the proposed grade, so Profe flags the submission for the teacher, who sets the final grade.
 2. **The rubric is calibrated before it grades anyone.** A test that fails the reference solution is a broken test, not a student's mistake.
 3. **Every point has evidence**, and the teacher approves every grade. The dashboard has a "Final" column to override and an "Approve" checkbox. Only approved grades export to `approved-grades.csv`, which imports into a Moodle gradebook.
 4. **Kane's verdict is evidence; its diagnosis is a hypothesis.** In our run every verdict was right. One diagnosis was not: it blamed Diego's AC5 failure on the test's starting data, when the app simply accepted a clashing course. Feedback labels the diagnosis as a hypothesis to check against the replay.
